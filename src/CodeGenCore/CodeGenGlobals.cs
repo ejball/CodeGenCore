@@ -31,9 +31,11 @@ public sealed class CodeGenGlobals
 				member: useSnakeCase ? StandardMemberRenamer.Rename(name) : name,
 				function: methodInfo.CreateDelegate(
 					Expression.GetDelegateType(
-						[.. methodInfo.GetParameters()
-							.Select(parameter => parameter.ParameterType)
-							.Append(methodInfo.ReturnType)]),
+						[
+							.. methodInfo.GetParameters()
+								.Select(parameter => parameter.ParameterType)
+								.Append(methodInfo.ReturnType),
+						]),
 					target: methodInfo.IsStatic ? null : m_source));
 		}
 
