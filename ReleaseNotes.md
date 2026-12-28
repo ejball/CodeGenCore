@@ -1,5 +1,9 @@
 # Release Notes
 
+## 0.3.5
+
+* Update Scriban dependency.
+
 ## 0.3.4
 
 * Disable Scriban's loop limit.
